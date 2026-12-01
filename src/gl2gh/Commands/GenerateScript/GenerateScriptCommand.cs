@@ -29,6 +29,7 @@ public class GenerateScriptCommand : CommandBase<GenerateScriptCommandArgs, Gene
         AddOption(KeepArchive);
         AddOption(NoSslVerify);
         AddOption(UseGithubStorage);
+        AddOption(ExcludeLfsObjects);
     }
 
     public Option<string> GitlabServerUrl { get; } = new(
@@ -91,6 +92,10 @@ public class GenerateScriptCommand : CommandBase<GenerateScriptCommandArgs, Gene
         Description = "Enables multipart uploads to a GitHub owned storage for use during migration. " +
                       "Configure chunk size with the GITHUB_OWNED_STORAGE_MULTIPART_MEBIBYTES environment variable (default: 100 MiB, minimum: 5 MiB).",
     };
+
+    public Option<bool> ExcludeLfsObjects { get; } = new(
+        name: "--exclude-lfs-objects",
+        description: "Excludes Git LFS objects from the GitLab project export archive.");
 
     public override GenerateScriptCommandHandler BuildHandler(GenerateScriptCommandArgs args, IServiceProvider sp)
     {

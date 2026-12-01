@@ -106,9 +106,30 @@ public class MigrateRepoCommandHandlerTests
 
         await _handler.Handle(args);
 
-        _mockGitlabApi.Verify(m => m.StartExport(GITLAB_GROUP, GITLAB_PROJECT));
+        _mockGitlabApi.Verify(m => m.StartExport(GITLAB_GROUP, GITLAB_PROJECT, false));
         _mockGitlabApi.Verify(m => m.DownloadExportArchive(GITLAB_GROUP, GITLAB_PROJECT, It.IsAny<string>()));
         _mockGithubApi.Verify(m => m.DoesRepoExist(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Generate_Passes_ExcludeLfsObjects_To_Start_Export()
+    {
+        _mockGitlabApi.Setup(x => x.GetExport(GITLAB_GROUP, GITLAB_PROJECT))
+            .ReturnsAsync(("finished", ARCHIVE_URL));
+
+        var args = new MigrateRepoCommandArgs
+        {
+            GitlabServerUrl = GITLAB_SERVER_URL,
+            GitlabPat = GITLAB_PAT,
+            GitlabGroup = GITLAB_GROUP,
+            GitlabProject = GITLAB_PROJECT,
+            ExcludeLfsObjects = true,
+        };
+
+        await _handler.Handle(args);
+
+        _mockGitlabApi.Verify(m => m.StartExport(GITLAB_GROUP, GITLAB_PROJECT, true));
+        _mockGitlabApi.Verify(m => m.DownloadExportArchive(GITLAB_GROUP, GITLAB_PROJECT, It.IsAny<string>()));
     }
 
     [Fact]

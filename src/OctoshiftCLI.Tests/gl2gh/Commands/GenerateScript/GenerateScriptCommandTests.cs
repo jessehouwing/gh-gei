@@ -37,7 +37,7 @@ public class GenerateScriptCommandTests
     {
         _command.Should().NotBeNull();
         _command.Name.Should().Be("generate-script");
-        _command.Options.Count.Should().Be(14);
+        _command.Options.Count.Should().Be(15);
 
         TestHelpers.VerifyCommandOption(_command.Options, "gitlab-server-url", true);
         TestHelpers.VerifyCommandOption(_command.Options, "github-org", true);
@@ -53,6 +53,7 @@ public class GenerateScriptCommandTests
         TestHelpers.VerifyCommandOption(_command.Options, "keep-archive", false);
         TestHelpers.VerifyCommandOption(_command.Options, "no-ssl-verify", false);
         TestHelpers.VerifyCommandOption(_command.Options, "use-github-storage", false);
+        TestHelpers.VerifyCommandOption(_command.Options, "exclude-lfs-objects", false);
     }
 
     [Fact]

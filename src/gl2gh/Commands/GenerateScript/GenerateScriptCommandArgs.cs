@@ -21,6 +21,7 @@ public class GenerateScriptCommandArgs : CommandArgs
     public string TargetApiUrl { get; set; }
     public string TargetUploadsUrl { get; set; }
     public bool UseGithubStorage { get; set; }
+    public bool ExcludeLfsObjects { get; set; }
 
     public override void Validate(OctoLogger log)
     {

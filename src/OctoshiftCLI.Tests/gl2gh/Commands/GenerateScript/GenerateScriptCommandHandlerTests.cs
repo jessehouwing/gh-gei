@@ -137,6 +137,7 @@ public class GenerateScriptCommandHandlerTests
         capturedScript.Should().NotContain("--keep-archive");
         capturedScript.Should().NotContain("--use-github-storage");
         capturedScript.Should().NotContain("--no-ssl-verify");
+        capturedScript.Should().NotContain("--exclude-lfs-objects");
         capturedScript.Should().NotContain("--kerberos");
     }
 
@@ -164,7 +165,8 @@ public class GenerateScriptCommandHandlerTests
             Verbose = true,
             AwsBucketName = AWS_BUCKET_NAME,
             AwsRegion = AWS_REGION,
-            KeepArchive = true
+            KeepArchive = true,
+            ExcludeLfsObjects = true
         };
 
         await _handler.Handle(args);
@@ -173,6 +175,7 @@ public class GenerateScriptCommandHandlerTests
         capturedScript.Should().Contain($"--aws-bucket-name \"{AWS_BUCKET_NAME}\"");
         capturedScript.Should().Contain($"--aws-region \"{AWS_REGION}\"");
         capturedScript.Should().Contain("--keep-archive");
+        capturedScript.Should().Contain("--exclude-lfs-objects");
         capturedScript.Should().Contain("VALIDATE_AWS_ACCESS_KEY_ID".Replace("VALIDATE_", "").Replace("ID", "ID"));
         capturedScript.Should().Contain("AWS_SECRET_ACCESS_KEY");
         capturedScript.Should().NotContain("AZURE_STORAGE_CONNECTION_STRING");

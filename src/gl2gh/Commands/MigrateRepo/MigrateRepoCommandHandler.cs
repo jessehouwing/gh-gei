@@ -133,7 +133,7 @@ public class MigrateRepoCommandHandler : ICommandHandler<MigrateRepoCommandArgs>
 
     private async Task<string> GenerateArchive(MigrateRepoCommandArgs args)
     {
-        await _gitlabApi.StartExport(args.GitlabGroup, args.GitlabProject);
+        await _gitlabApi.StartExport(args.GitlabGroup, args.GitlabProject, args.ExcludeLfsObjects);
 
         _log.LogInformation($"Export started.");
 

@@ -40,12 +40,16 @@ public class GitlabApi
         }
     }
 
-    public virtual async Task<string> StartExport(string groupPath, string projectPath)
+    public virtual async Task<string> StartExport(string groupPath, string projectPath, bool excludeLfsObjects = false)
     {
         var encodedProjectPath = GetEncodedProjectPath(groupPath, projectPath);
         var url = $"{_gitlabBaseUrl}/api/v4/projects/{encodedProjectPath}/export";
 
-        var exportResponse = await _client.PostAsync(url, new { });
+        object payload = excludeLfsObjects
+            ? new { excluded_relations = new[] { "lfs_objects" } }
+            : new { };
+
+        var exportResponse = await _client.PostAsync(url, payload);
         var exportData = JObject.Parse(exportResponse);
 
         return (string)exportData["message"];

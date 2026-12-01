@@ -53,7 +53,7 @@ public class MigrateRepoCommandTests
         var command = new MigrateRepoCommand();
         command.Should().NotBeNull();
         command.Name.Should().Be("migrate-repo");
-        command.Options.Count.Should().Be(23);
+        command.Options.Count.Should().Be(24);
 
         TestHelpers.VerifyCommandOption(command.Options, "gitlab-server-url", false);
         TestHelpers.VerifyCommandOption(command.Options, "gitlab-group", false);
@@ -78,6 +78,7 @@ public class MigrateRepoCommandTests
         TestHelpers.VerifyCommandOption(command.Options, "target-api-url", false);
         TestHelpers.VerifyCommandOption(command.Options, "target-uploads-url", false);
         TestHelpers.VerifyCommandOption(command.Options, "use-github-storage", false);
+        TestHelpers.VerifyCommandOption(command.Options, "exclude-lfs-objects", false);
     }
 
     [Fact]
