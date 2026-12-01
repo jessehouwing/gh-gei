@@ -41,6 +41,7 @@ public class MigrateRepoCommand : CommandBase<MigrateRepoCommandArgs, MigrateRep
         AddOption(TargetApiUrl);
         AddOption(TargetUploadsUrl);
         AddOption(UseGithubStorage);
+        AddOption(ExcludeLfsObjects);
     }
 
     public Option<string> GitlabServerUrl { get; } = new(
@@ -129,6 +130,9 @@ public class MigrateRepoCommand : CommandBase<MigrateRepoCommandArgs, MigrateRep
         name: "--use-github-storage",
         description: "Enables multipart uploads to a GitHub owned storage for use during migration. " +
                      "Configure chunk size with the GITHUB_OWNED_STORAGE_MULTIPART_MEBIBYTES environment variable (default: 100 MiB, minimum: 5 MiB).");
+    public Option<bool> ExcludeLfsObjects { get; } = new(
+        name: "--exclude-lfs-objects",
+        description: "Excludes Git LFS objects from the GitLab project export archive.");
 
     public override MigrateRepoCommandHandler BuildHandler(MigrateRepoCommandArgs args, IServiceProvider sp)
     {

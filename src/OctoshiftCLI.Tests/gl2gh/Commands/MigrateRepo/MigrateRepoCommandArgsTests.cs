@@ -113,6 +113,41 @@ public class MigrateRepoCommandArgsTests
     }
 
     [Fact]
+    public void It_Throws_When_Exclude_Lfs_Objects_Is_Provided_With_Archive_Path()
+    {
+        var args = new MigrateRepoCommandArgs
+        {
+            ArchivePath = ARCHIVE_PATH,
+            GithubOrg = GITHUB_ORG,
+            GithubRepo = GITHUB_REPO,
+            AzureStorageConnectionString = AZURE_STORAGE_CONNECTION_STRING,
+            ExcludeLfsObjects = true
+        };
+
+        args.Invoking(x => x.Validate(_mockOctoLogger.Object))
+            .Should()
+            .ThrowExactly<OctoshiftCliException>()
+            .WithMessage("*--exclude-lfs-objects*--archive-path*--archive-url*");
+    }
+
+    [Fact]
+    public void It_Throws_When_Exclude_Lfs_Objects_Is_Provided_With_Archive_Url()
+    {
+        var args = new MigrateRepoCommandArgs
+        {
+            ArchiveUrl = ARCHIVE_URL,
+            GithubOrg = GITHUB_ORG,
+            GithubRepo = GITHUB_REPO,
+            ExcludeLfsObjects = true
+        };
+
+        args.Invoking(x => x.Validate(_mockOctoLogger.Object))
+            .Should()
+            .ThrowExactly<OctoshiftCliException>()
+            .WithMessage("*--exclude-lfs-objects*--archive-path*--archive-url*");
+    }
+
+    [Fact]
     public void It_Throws_When_Aws_Access_Key_Provided_Without_Bucket_Name()
     {
         var args = new MigrateRepoCommandArgs

@@ -81,4 +81,44 @@ public class GitlabApiTests
 
         _mockOctoLogger.Verify(m => m.LogInformation($"GitLab version: {version} (Community Edition)"), Times.Once);
     }
+
+    [Fact]
+    public async Task StartExport_Posts_Empty_Body_By_Default()
+    {
+        var groupPath = "my-group";
+        var projectPath = "my-project";
+        var endpoint = $"{GITLAB_SERVER_URL}/api/v4/projects/my-group%2Fmy-project/export";
+        var responsePayload = new { message = "202 Accepted" };
+
+        object capturedBody = null;
+        _mockGitlabClient
+            .Setup(x => x.PostAsync(endpoint, It.IsAny<object>()))
+            .Callback<string, object>((_, body) => capturedBody = body)
+            .ReturnsAsync(responsePayload.ToJson());
+
+        var result = await _sut.StartExport(groupPath, projectPath);
+
+        result.Should().Be("202 Accepted");
+        capturedBody.ToJson().Should().Be("{}");
+    }
+
+    [Fact]
+    public async Task StartExport_Excludes_Lfs_Objects_When_Requested()
+    {
+        var groupPath = "my-group";
+        var projectPath = "my-project";
+        var endpoint = $"{GITLAB_SERVER_URL}/api/v4/projects/my-group%2Fmy-project/export";
+        var responsePayload = new { message = "202 Accepted" };
+
+        object capturedBody = null;
+        _mockGitlabClient
+            .Setup(x => x.PostAsync(endpoint, It.IsAny<object>()))
+            .Callback<string, object>((_, body) => capturedBody = body)
+            .ReturnsAsync(responsePayload.ToJson());
+
+        var result = await _sut.StartExport(groupPath, projectPath, excludeLfsObjects: true);
+
+        result.Should().Be("202 Accepted");
+        capturedBody.ToJson().Should().Be("{\"excluded_relations\":[\"lfs_objects\"]}");
+    }
 }

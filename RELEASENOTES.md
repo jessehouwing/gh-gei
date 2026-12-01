@@ -1,1 +1,1 @@
-
+- Added `--exclude-lfs-objects` option to `gl2gh migrate-repo` and `gl2gh generate-script` to exclude Git LFS objects from GitLab project exports.

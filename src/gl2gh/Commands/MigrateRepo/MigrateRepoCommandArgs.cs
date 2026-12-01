@@ -40,6 +40,7 @@ public class MigrateRepoCommandArgs : CommandArgs
 
     public bool KeepArchive { get; set; }
     public bool UseGithubStorage { get; set; }
+    public bool ExcludeLfsObjects { get; set; }
 
     public override void Validate(OctoLogger log)
     {
@@ -83,6 +84,11 @@ public class MigrateRepoCommandArgs : CommandArgs
         if (NoSslVerify)
         {
             throw new OctoshiftCliException("--no-ssl-verify cannot be provided with --archive-path or --archive-url.");
+        }
+
+        if (ExcludeLfsObjects)
+        {
+            throw new OctoshiftCliException("--exclude-lfs-objects cannot be provided with --archive-path or --archive-url.");
         }
     }
 
